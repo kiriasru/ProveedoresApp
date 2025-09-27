@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ProveedoresApp.ViewModels"
+             xmlns:converters="clr-namespace:ProveedoresApp.Converters"
+             x:Class="ProveedoresApp.Views.ProveedoresView">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:BoolToTextConverter x:Key="BoolToTextConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Gestión de Proveedores" FontSize="24" HorizontalOptions="Center" />
+
+            <Entry Placeholder="Nombre" Text="{Binding ProveedorActual.Nombre}" />
+            <Entry Placeholder="Teléfono" Text="{Binding ProveedorActual.Telefono}" Keyboard="Telephone" />
+            <Entry Placeholder="Email" Text="{Binding ProveedorActual.Email}" Keyboard="Email" />
+            <Entry Placeholder="Dirección" Text="{Binding ProveedorActual.Direccion}" />
+            <Entry Placeholder="Categoría" Text="{Binding ProveedorActual.Categoria}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button
+                    Text="{Binding IsEditing, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Actualizar;Agregar'}"
+                    Command="{Binding GuardarProveedorCommand}" />
+                <Button
+                    Text="Cancelar"
+                    IsVisible="{Binding IsEditing}"
+                    Command="{Binding CancelarEdicionCommand}" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Proveedores}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,Auto,Auto">
+                            <StackLayout Grid.Column="0">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Telefono}" />
+                                <Label Text="{Binding Email}" />
+                                <Label Text="{Binding Direccion}" />
+                                <Label Text="{Binding Categoria}" />
+                            </StackLayout>
+                            <Button Grid.Column="1" Text="Editar"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ProveedoresViewModel}}, Path=EditarProveedorCommand}"
+                                    CommandParameter="{Binding .}" />
+                            <Button Grid.Column="2" Text="Eliminar" BackgroundColor="Red" TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ProveedoresViewModel}}, Path=EliminarProveedorCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
